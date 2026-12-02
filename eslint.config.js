@@ -5,4 +5,15 @@ export default tseslint.config(
   { ignores: ["**/dist/**", "**/target/**", "**/node_modules/**", "**/src-tauri/gen/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: Object.fromEntries(
+        ["process", "console", "fetch", "WebSocket", "Buffer", "setTimeout"].map((n) => [
+          n,
+          "readonly",
+        ]),
+      ),
+    },
+  },
 );

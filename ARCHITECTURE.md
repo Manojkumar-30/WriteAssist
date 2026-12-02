@@ -12,7 +12,7 @@ Status legend: **built** (code and tests exist), **planned** (design only).
 | Suggestion orchestrator and ranking | `crates/wa-core` | built |
 | Grammar engine (LanguageTool) and runtime supervisor | `crates/wa-grammar` | built |
 | Local persistence and settings | `crates/wa-storage` | built |
-| Desktop application and tray | `apps/desktop` | Phase 1-2 |
+| Desktop application and tray | `apps/desktop` | built (tray not yet hand-verified) |
 | Browser extension and editor adapters | `apps/extension` | planned, Phase 3 |
 | Native messaging bridge | `crates/wa-bridge` | planned, Phase 3 |
 | AI writing engine (Ollama, cloud adapters) | `crates/wa-ai` | planned, Phase 4 (interface in `wa-core`) |

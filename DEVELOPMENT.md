@@ -30,5 +30,12 @@ unzip it, and in WriteAssist's Settings choose the folder containing
 `languagetool-server.jar`. Alternatively run any LanguageTool server on loopback and set
 its address. WriteAssist never downloads it without being asked.
 
+## Tests against the real engine
+With LanguageTool running on port 8081:
+```powershell
+cargo test -p wa-grammar --test live -- --ignored --nocapture
+```
+For the desktop end-to-end check, follow the steps at the top of `scripts/e2e-desktop.mjs`.
+
 ## Layout
 See [ARCHITECTURE.md](ARCHITECTURE.md). Shared cross-language test data is in `fixtures/`.

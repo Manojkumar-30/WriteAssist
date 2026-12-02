@@ -22,7 +22,7 @@ Web page ↔ content script ↔ extension worker ↔ native host ↔ desktop cor
 | Cloud key theft | Windows Credential Manager only | planned, Phase 4 |
 | Typing into the wrong application | Verify UI Automation element identity; no blind keystrokes | planned, Phase 5 |
 | Tampered installer or update | Checksums; signed updates when a certificate exists | planned, Phase 8 |
-| Renderer compromise reaches the system | Strict CSP, minimal Tauri capabilities, no shell or fs plugins | Phase 1 |
+| Renderer compromise reaches the system | Strict CSP, minimal Tauri capabilities, no shell or fs plugins | built |
 
 ## Out of scope
 Malware running as the same Windows user, and a compromised operating system.

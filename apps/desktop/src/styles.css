@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --text: #14201a;
+  --muted: #55645b;
+  --line: #dbe3dd;
+  --brand: #12704a;
+  --brand-text: #ffffff;
+  --brand-soft: #e3f2ea;
+  --red: #b42318;
+  --blue: #1d5fc4;
+  --purple: #7a35b8;
+  --amber: #9a5b00;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1512;
+  --surface: #17201b;
+  --text: #e8efea;
+  --muted: #a3b2a9;
+  --line: #2b3830;
+  --brand: #4cc38a;
+  --brand-text: #06231a;
+  --brand-soft: #1c3329;
+  --red: #ff8a80;
+  --blue: #8ab4ff;
+  --purple: #d2a8ff;
+  --amber: #f0b45a;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 6px 14px;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--brand-text);
+    font-weight: 600;
+  }
+  .field {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+}
+
+/* Editor: a highlight layer rendered behind a transparent textarea. */
+.editor {
+  position: relative;
+  min-height: 360px;
+  height: calc(100vh - 220px);
+}
+.editor > * {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid transparent;
+  font:
+    16px/1.8 "Segoe UI",
+    system-ui,
+    sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow-y: scroll;
+  letter-spacing: normal;
+}
+.editor-marks {
+  color: transparent;
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.editor textarea {
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--text);
+  resize: none;
+  border-radius: 12px;
+}
+.mark {
+  color: transparent;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.mark-correctness {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--red);
+}
+.mark-clarity {
+  text-decoration-style: solid;
+  text-decoration-color: var(--blue);
+}
+.mark-tone {
+  text-decoration-style: double;
+  text-decoration-color: var(--purple);
+}
+.mark-vocabulary {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--amber);
+}
+.mark-active {
+  background: var(--brand-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

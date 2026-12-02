@@ -138,7 +138,8 @@ impl LanguageTool {
             .no_proxy()
             .redirect(redirect::Policy::none())
             .connect_timeout(Duration::from_secs(2))
-            .timeout(Duration::from_secs(15))
+            // The first check after a server start loads language data and can be slow.
+            .timeout(Duration::from_secs(60))
             .build()
             .map_err(transport)?;
         Ok(Self { base, http })

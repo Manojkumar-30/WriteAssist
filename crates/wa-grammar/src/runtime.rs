@@ -52,15 +52,55 @@ impl Runtime {
     }
 
     pub async fn stop(&mut self) {
-        if let Some(mut child) = self.child.take() {
-            let _ = child.kill().await;
+        if let Some(child) = self.child.take() {
+            kill_tree(child).await;
         }
     }
+}
+
+/// `java` is often a launcher that starts the real JVM as its own child (Oracle's
+/// `javapath` shim does), so on Windows the whole process tree has to be ended.
+async fn kill_tree(mut child: Child) {
+    #[cfg(windows)]
+    if let (Some(id), Some(root)) = (child.id(), std::env::var_os("SystemRoot")) {
+        // Absolute path: never resolve a system tool through PATH.
+        let _ = Command::new(Path::new(&root).join(r"System32\taskkill.exe"))
+            .args(["/T", "/F", "/PID", &id.to_string()])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .creation_flags(0x0800_0000)
+            .status()
+            .await;
+    }
+    let _ = child.kill().await;
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(windows)]
+    #[tokio::test]
+    async fn stopping_also_ends_grandchildren() {
+        use tokio::io::AsyncReadExt;
+        let mut child = Command::new("cmd")
+            .args(["/C", "ping -n 60 127.0.0.1"])
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut output = child.stdout.take().unwrap();
+        // Wait until the grandchild is producing output.
+        output.read_exact(&mut [0u8; 1]).await.unwrap();
+        kill_tree(child).await;
+        // The pipe only closes once every process holding it has exited.
+        let mut rest = Vec::new();
+        let drained = output.read_to_end(&mut rest);
+        tokio::time::timeout(std::time::Duration::from_secs(10), drained)
+            .await
+            .expect("a grandchild process survived")
+            .unwrap();
+    }
 
     #[test]
     fn missing_installation_is_reported() {

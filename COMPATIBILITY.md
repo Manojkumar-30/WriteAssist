@@ -5,7 +5,7 @@ An entry becomes "verified" only after a dated manual or automated run on a real
 
 | Target | Detect | Suggest | Replace | Status |
 |---|---|---|---|---|
-| WriteAssist built-in editor | - | - | - | In development (Phase 2) |
+| WriteAssist built-in editor | yes | yes | yes, with undo | Verified 2026-12-02, debug build, `scripts/e2e-desktop.mjs` |
 | Chrome / Edge: input, textarea, contenteditable | - | - | - | Not implemented (Phase 3) |
 | Gmail | - | - | - | Not implemented |
 | ChatGPT | - | - | - | Not implemented |

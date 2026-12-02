@@ -8,3 +8,5 @@
 - Analysis orchestrator with cancellation, caching and ranking.
 - Loopback-only LanguageTool client and runtime supervisor.
 - SQLite storage for settings, dictionary, blocklists and counters.
+- Desktop app: overview, editor, dictionary, privacy, settings and help pages; tray menu.
+- Synthetic writing evaluation set, desktop end-to-end script and SBOM script.

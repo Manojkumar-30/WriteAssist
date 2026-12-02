@@ -1,0 +1,14 @@
+{
+  "note": "Synthetic text only. mustFlag is checked against LanguageTool; preserve lists facts a Phase 4 rewrite must keep.",
+  "cases": [
+    { "id": "email-agreement", "domain": "email", "text": "Hi Priya, the reports is attached for your review.", "mustFlag": ["is"], "preserve": ["Priya"] },
+    { "id": "professional-article", "domain": "professional", "text": "We need a update before the meeting on 14 March.", "mustFlag": ["a"], "preserve": ["14 March"] },
+    { "id": "spelling", "domain": "spelling", "text": "I recieved the package yesterday.", "mustFlag": ["recieved"], "preserve": [] },
+    { "id": "repeated-word", "domain": "professional", "text": "Please send the the invoice today.", "mustFlag": ["the the"], "preserve": ["invoice"] },
+    { "id": "capitalization", "domain": "email", "text": "thanks for joining. we will start soon.", "mustFlag": ["we"], "preserve": [] },
+    { "id": "emoji-offset", "domain": "email", "text": "Great work 🎉👍 I recieved it.", "mustFlag": ["recieved"], "preserve": ["🎉👍"] },
+    { "id": "technical-clean", "domain": "technical", "text": "The service restarted after the configuration file was updated.", "mustFlag": [], "preserve": ["configuration file"] },
+    { "id": "long-sentence", "domain": "long", "text": "Because the vendor changed the delivery date twice and nobody told the warehouse team, which had already scheduled 12 staff for Friday, we will need to move the unloading to the following Tuesday.", "mustFlag": [], "preserve": ["12", "Friday", "Tuesday"] },
+    { "id": "ambiguous", "domain": "ambiguous", "text": "Anna told Meera that her draft needed work.", "mustFlag": [], "preserve": ["Anna", "Meera"] }
+  ]
+}
