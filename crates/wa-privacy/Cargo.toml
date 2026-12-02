@@ -1,0 +1,18 @@
+[package]
+name = "wa-privacy"
+description = "Decides whether a field may be read, before any text is extracted"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wa-contracts.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,22 @@
+[package]
+name = "wa-grammar"
+description = "Loopback-only LanguageTool client and local runtime supervisor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wa-contracts.workspace = true
+wa-core.workspace = true
+wa-text.workspace = true
+async-trait.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

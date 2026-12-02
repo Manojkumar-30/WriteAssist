@@ -1,0 +1,17 @@
+{
+  "protocolVersion": 1,
+  "field": { "source": "editor", "appId": "writeassist", "fieldId": "main-editor" },
+  "revision": 3,
+  "suggestions": [
+    {
+      "id": "languagetool:EN_A_VS_AN:3-4",
+      "range": { "start": 3, "end": 4 },
+      "original": "a",
+      "replacement": "an",
+      "alternatives": ["an"],
+      "category": "grammar",
+      "explanation": "Use \"an\" before a vowel sound.",
+      "engine": { "provider": "languagetool", "ruleId": "EN_A_VS_AN" }
+    }
+  ]
+}

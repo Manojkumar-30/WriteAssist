@@ -1,0 +1,22 @@
+[
+  { "name": "plain textarea", "field": { "kind": "textarea", "isPassword": false }, "allow": true },
+  { "name": "contenteditable", "field": { "kind": "contenteditable", "isPassword": false }, "allow": true },
+  { "name": "text input", "field": { "kind": "input", "inputType": "text", "isPassword": false, "label": "Subject" }, "allow": true },
+  { "name": "shipping notes is not a pin", "field": { "kind": "textarea", "isPassword": false, "name": "shippingNotes" }, "allow": true },
+  { "name": "password type", "field": { "kind": "input", "inputType": "password", "isPassword": true }, "allow": false },
+  { "name": "unknown password state", "field": { "kind": "textarea" }, "allow": false },
+  { "name": "email input", "field": { "kind": "input", "inputType": "email", "isPassword": false }, "allow": false },
+  { "name": "number input", "field": { "kind": "input", "inputType": "number", "isPassword": false }, "allow": false },
+  { "name": "unknown kind", "field": { "kind": "canvas", "isPassword": false }, "allow": false },
+  { "name": "read only", "field": { "kind": "textarea", "isPassword": false, "readOnly": true }, "allow": false },
+  { "name": "revealed password by autocomplete", "field": { "kind": "input", "inputType": "text", "isPassword": false, "autocomplete": "current-password" }, "allow": false },
+  { "name": "otp autocomplete", "field": { "kind": "input", "inputType": "text", "isPassword": false, "autocomplete": "one-time-code" }, "allow": false },
+  { "name": "card autocomplete with section", "field": { "kind": "input", "inputType": "text", "isPassword": false, "autocomplete": "section-pay billing cc-number" }, "allow": false },
+  { "name": "camel case cvv", "field": { "kind": "input", "inputType": "text", "isPassword": false, "name": "cardCvv" }, "allow": false },
+  { "name": "pin code label", "field": { "kind": "input", "inputType": "text", "isPassword": false, "label": "Enter PIN" }, "allow": false },
+  { "name": "verification code placeholder", "field": { "kind": "input", "inputType": "text", "isPassword": false, "placeholder": "Verification code" }, "allow": false },
+  { "name": "api key id", "field": { "kind": "textarea", "isPassword": false, "id": "api_key" }, "allow": false },
+  { "name": "numeric input mode", "field": { "kind": "input", "inputType": "text", "isPassword": false, "inputMode": "numeric" }, "allow": false },
+  { "name": "short max length", "field": { "kind": "input", "inputType": "text", "isPassword": false, "maxLength": 8 }, "allow": false },
+  { "name": "private browsing", "field": { "kind": "textarea", "isPassword": false, "isPrivateContext": true }, "allow": false }
+]
