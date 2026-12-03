@@ -192,9 +192,6 @@ test("idle cost", async () => {
   ].flat() as { name: string; path: string | null }[];
   // Paths are only used to keep processes belonging to this run, then dropped.
   results.idleProcesses = processes
-    .filter(
-      (p) =>
-        p.name === "java" || p.path?.startsWith(env.installDir) || p.path?.includes("target\\e2e"),
-    )
+    .filter((p) => p.name === "java" || p.path?.startsWith(env.installDir) || p.path === desktopExe)
     .map((p) => ({ ...p, path: undefined }));
 });
