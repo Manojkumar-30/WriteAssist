@@ -5,4 +5,4 @@ mod client;
 mod runtime;
 
 pub use client::{LanguageTool, loopback_url};
-pub use runtime::{Runtime, RuntimeError};
+pub use runtime::{Runtime, RuntimeError, Started};

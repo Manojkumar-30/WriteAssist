@@ -18,5 +18,8 @@ serde_json.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
 
+[target.'cfg(windows)'.dependencies]
+win32job = "2.1.0"
+
 [lints]
 workspace = true

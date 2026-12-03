@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, RwLock};
+use std::time::{Duration, Instant};
 use wa_contracts::{
     AnalysisResult, FieldDescriptor, FieldIdentity, FieldSource, PROTOCOL_VERSION, TextSnapshot,
 };
@@ -11,6 +12,28 @@ use wa_core::{AnalyseError, Limits, Orchestrator, ProviderError};
 use wa_grammar::{LanguageTool, Runtime, loopback_url};
 use wa_privacy::{Decision, evaluate};
 use wa_storage::{Settings, Store};
+
+const MAX_RESTARTS: usize = 3;
+const RESTART_WINDOW: Duration = Duration::from_secs(300);
+
+/// Decides whether a grammar server that died may be started again.
+#[derive(Default)]
+struct Supervisor {
+    wanted: bool,
+    restarts: Vec<Instant>,
+}
+
+impl Supervisor {
+    fn permit(&mut self, now: Instant) -> bool {
+        self.restarts
+            .retain(|t| now.duration_since(*t) < RESTART_WINDOW);
+        let allowed = self.wanted && self.restarts.len() < MAX_RESTARTS;
+        if allowed {
+            self.restarts.push(now);
+        }
+        allowed
+    }
+}
 
 #[derive(Debug, Serialize)]
 pub struct CommandError {
@@ -63,6 +86,7 @@ pub struct Service {
     store: Mutex<Store>,
     engine: RwLock<Arc<Orchestrator>>,
     runtime: tokio::sync::Mutex<Runtime>,
+    supervisor: Mutex<Supervisor>,
     paused: AtomicBool,
     data_directory: PathBuf,
 }
@@ -84,6 +108,7 @@ impl Service {
             store: Mutex::new(store),
             engine: RwLock::new(engine),
             runtime: Default::default(),
+            supervisor: Default::default(),
             paused: AtomicBool::new(false),
             data_directory: data_directory.to_owned(),
         })
@@ -148,15 +173,20 @@ impl Service {
             selection: None,
             language: settings.language,
         };
-        let result = self
-            .engine()
-            .analyse(&snapshot, &dictionary)
-            .await
-            .map_err(|e| match e {
-                AnalyseError::Superseded => CommandError::new("superseded", e),
-                AnalyseError::Provider(p) => provider(p),
-                other => CommandError::new("input", other),
-            })?;
+        let outcome = self.engine().analyse(&snapshot, &dictionary).await;
+        if matches!(
+            outcome,
+            Err(AnalyseError::Provider(ProviderError::Unavailable(_)))
+        ) {
+            self.recover_runtime().await;
+        }
+        let result = outcome.map_err(|e| match e {
+            AnalyseError::Superseded => CommandError::new("superseded", e),
+            AnalyseError::Busy => CommandError::new("busy", e),
+            AnalyseError::TooLarge(_) => CommandError::new("tooLarge", e),
+            AnalyseError::Provider(p) => provider(p),
+            other => CommandError::new("input", other),
+        })?;
         self.store().increment("checks", 1).map_err(storage)?;
         Ok(result)
     }
@@ -207,6 +237,10 @@ impl Service {
         Ok(())
     }
 
+    fn supervisor(&self) -> MutexGuard<'_, Supervisor> {
+        self.supervisor.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     pub async fn start_runtime(&self) -> Result<(), CommandError> {
         let settings = self.store().settings().map_err(storage)?;
         let directory = settings.language_tool_dir.trim();
@@ -220,14 +254,27 @@ impl Service {
             .map_err(provider)?
             .port_or_known_default()
             .unwrap_or(8081);
+        self.supervisor().wanted = true;
+        // The lock makes concurrent callers (tabs, browsers) share one process.
         self.runtime
             .lock()
             .await
             .start(&settings.java_path, Path::new(directory), port)
+            .map(drop)
             .map_err(|e| CommandError::new("runtime", e))
     }
 
+    /// Restarts a server we were running that has since died, a few times at most.
+    async fn recover_runtime(&self) {
+        if self.runtime.lock().await.is_running() || !self.supervisor().permit(Instant::now()) {
+            return;
+        }
+        // A failure here shows up in the status text.
+        let _ = self.start_runtime().await;
+    }
+
     pub async fn stop_runtime(&self) {
+        self.supervisor().wanted = false;
         self.runtime.lock().await.stop().await;
     }
 }
@@ -284,6 +331,17 @@ mod tests {
                 .suggestions
                 .is_empty()
         );
+    }
+
+    #[test]
+    fn restarts_are_limited_and_only_when_wanted() {
+        let now = Instant::now();
+        let mut supervisor = Supervisor::default();
+        assert!(!supervisor.permit(now));
+        supervisor.wanted = true;
+        assert!((0..MAX_RESTARTS).all(|_| supervisor.permit(now)));
+        assert!(!supervisor.permit(now));
+        assert!(supervisor.permit(now + RESTART_WINDOW));
     }
 
     #[tokio::test]

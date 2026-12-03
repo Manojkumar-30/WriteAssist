@@ -3,6 +3,7 @@
 
 use crate::{GrammarProvider, ProviderError, rank};
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use tokio::sync::Semaphore;
 use tokio_util::sync::CancellationToken;
@@ -14,6 +15,8 @@ pub enum AnalyseError {
     Superseded,
     #[error("unsupported protocol version {0}")]
     ProtocolVersion(u32),
+    #[error("too many analyses are already waiting")]
+    Busy,
     #[error("text exceeds {0} UTF-16 units")]
     TooLarge(u32),
     #[error(transparent)]
@@ -26,6 +29,8 @@ pub struct Limits {
     pub concurrency: usize,
     pub cache_entries: usize,
     pub tracked_fields: usize,
+    /// Requests running or waiting for the engine before new ones are refused.
+    pub max_queued: usize,
 }
 
 impl Default for Limits {
@@ -35,6 +40,7 @@ impl Default for Limits {
             concurrency: 2,
             cache_entries: 32,
             tracked_fields: 128,
+            max_queued: 16,
         }
     }
 }
@@ -52,6 +58,16 @@ pub struct Orchestrator {
     permits: Semaphore,
     limits: Limits,
     state: Mutex<State>,
+    queued: AtomicUsize,
+}
+
+/// Releases a queue slot even when the owning future is cancelled.
+struct Slot<'a>(&'a AtomicUsize);
+
+impl Drop for Slot<'_> {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::SeqCst);
+    }
 }
 
 impl Orchestrator {
@@ -61,6 +77,7 @@ impl Orchestrator {
             permits: Semaphore::new(limits.concurrency.max(1)),
             limits,
             state: Mutex::new(State::default()),
+            queued: AtomicUsize::new(0),
         }
     }
 
@@ -82,7 +99,8 @@ impl Orchestrator {
             token.cancel();
         }
         if state.inflight.len() >= self.limits.tracked_fields && !state.inflight.contains_key(key) {
-            for (_, (_, token)) in state.inflight.drain() {
+            let oldest = state.inflight.keys().next().cloned();
+            if let Some((_, token)) = oldest.and_then(|k| state.inflight.remove(&k)) {
                 token.cancel();
             }
         }
@@ -135,11 +153,16 @@ impl Orchestrator {
         &self,
         text: &str,
         language: &str,
-    ) -> Result<Vec<Suggestion>, ProviderError> {
+    ) -> Result<Vec<Suggestion>, AnalyseError> {
         let key = (language.to_owned(), text.to_owned());
         if let Some((_, hit)) = self.state().cache.iter().find(|(k, _)| *k == key) {
             return Ok(hit.clone());
         }
+        let slot = Slot(&self.queued);
+        if self.queued.fetch_add(1, Ordering::SeqCst) >= self.limits.max_queued {
+            return Err(AnalyseError::Busy);
+        }
+        let _slot = slot;
         let _permit = self
             .permits
             .acquire()
@@ -160,7 +183,6 @@ mod tests {
     use super::*;
     use crate::ranking::tests::make;
     use async_trait::async_trait;
-    use std::sync::atomic::{AtomicUsize, Ordering};
     use std::time::Duration;
     use wa_contracts::{Category, FieldIdentity, FieldSource};
 
@@ -225,6 +247,33 @@ mod tests {
         assert_eq!(older.await.unwrap(), Err(AnalyseError::Superseded));
         let late = o.analyse(&snapshot(1, "fast text"), &HashSet::new()).await;
         assert_eq!(late, Err(AnalyseError::Superseded));
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn queue_is_bounded_and_slots_are_returned() {
+        let limits = Limits {
+            max_queued: 1,
+            ..Limits::default()
+        };
+        let o = Arc::new(Orchestrator::new(Arc::new(Fake::default()), limits));
+        let mut slow = snapshot(1, "slow text");
+        slow.field.field_id = "other".into();
+        let running = tokio::spawn({
+            let o = o.clone();
+            async move { o.analyse(&slow, &HashSet::new()).await }
+        });
+        tokio::task::yield_now().await;
+        assert_eq!(
+            o.analyse(&snapshot(1, "fast text"), &HashSet::new()).await,
+            Err(AnalyseError::Busy)
+        );
+        running.abort();
+        let _ = running.await;
+        assert!(
+            o.analyse(&snapshot(2, "fast text"), &HashSet::new())
+                .await
+                .is_ok()
+        );
     }
 
     #[tokio::test]
