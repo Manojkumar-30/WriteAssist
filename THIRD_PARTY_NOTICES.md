@@ -14,6 +14,8 @@ any binary distribution.
 ## Linked into builds
 - npm production packages (`@tauri-apps/api`, `react`, `react-dom`, `scheduler`, `zod`):
   MIT, or Apache-2.0 OR MIT.
+- Browser extension packages (`react`, `react-dom`, `zod`) and the WXT runtime: MIT.
+  ProseMirror is used only by the test page.
 - Cargo dependencies: mostly MIT and/or Apache-2.0; also BSD-3-Clause, ISC, Zlib,
   Unicode-3.0 and MPL-2.0 crates. MPL-2.0 is file-level copyleft and compatible with
   distributing this Apache-2.0 project, provided those files' source stays available.

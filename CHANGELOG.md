@@ -1,6 +1,18 @@
 # Changelog
 
 ## Unreleased
+### Browser integration (Phase 3)
+- Chrome and Edge Manifest V3 extension: automatic checks in focused fields, underlines,
+  suggestion cards and panel, accept, accept all, undo, dismiss, ignore rule, dictionary.
+- Editor adapters for inputs, textareas, contenteditable and ProseMirror; copy fallback.
+- Native messaging host, authenticated named pipe and versioned protocol.
+- Ignored rules, browser site blocking and registration scripts.
+
+### Fixed
+- A grammar server started by WriteAssist no longer survives a crash of the app.
+- Restarts of a dead grammar server are automatic but limited.
+- The analysis queue is bounded; the field limit no longer cancels every request.
+
 ### Added
 - Monorepo, versioned contracts and shared cross-language fixtures.
 - UTF-16 safe, stale-rejecting replacement engine.

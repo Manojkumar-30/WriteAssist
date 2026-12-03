@@ -13,8 +13,8 @@ Status legend: **built** (code and tests exist), **planned** (design only).
 | Grammar engine (LanguageTool) and runtime supervisor | `crates/wa-grammar` | built |
 | Local persistence and settings | `crates/wa-storage` | built |
 | Desktop application and tray | `apps/desktop` | built (tray not yet hand-verified) |
-| Browser extension and editor adapters | `apps/extension` | planned, Phase 3 |
-| Native messaging bridge | `crates/wa-bridge` | planned, Phase 3 |
+| Browser extension and editor adapters | `apps/extension` | built ([details](docs/BROWSER_EXTENSION.md)) |
+| Native messaging host and authenticated pipe | `crates/wa-bridge` | built |
 | AI writing engine (Ollama, cloud adapters) | `crates/wa-ai` | planned, Phase 4 (interface in `wa-core`) |
 | Windows UI Automation integration | `crates/wa-windows` | planned, Phase 5 |
 | Installer and update manager | Tauri bundler, GitHub Actions | planned, Phase 8 |
@@ -49,7 +49,8 @@ field focus -> FieldDescriptor (no text) -> privacy decision -- deny --> nothing
    unknown field kind is denied. It is implemented twice (Rust, TypeScript) because content
    scripts must decide before reading a value; `fixtures/privacy-fields.json` keeps parity.
 3. **Native messaging for browser to desktop.** No local HTTP API is exposed, so there is
-   no port for other programs or web pages to call. (Phase 3.)
+   no port for other programs or web pages to call. The host reaches the app over a
+   per-session named pipe with mutual authentication.
 4. **LanguageTool is a separate process**, installed by the user, never linked or bundled.
    This keeps LGPL obligations separate from the Apache-2.0 code. The client refuses any
    address that is not loopback and disables proxies and redirects.
@@ -59,7 +60,13 @@ field focus -> FieldDescriptor (no text) -> privacy decision -- deny --> nothing
    the replacement function re-checks revision and original text at apply time.
 7. **No user text is persisted or logged.** The SQLite schema has no column for documents;
    the grammar process's stdout and stderr are discarded.
-8. **TypeScript 6.0, not 7.** `typescript-eslint` 8 requires `<6.1`.
+8. **One engine path.** Editor and browser requests both go through `Service::check`, which
+   enforces pause, blocklists, field rules, the dictionary and ignored rules.
+9. **The grammar server we start lives in a Windows job object**, so it ends with the app
+   even after a crash. A server that was already listening is used and never terminated.
+10. **Site access is optional and per origin**; the content script is registered only for
+    granted origins.
+11. **TypeScript 6.0, not 7.** `typescript-eslint` 8 requires `<6.1`.
 
 Versions were read from the npm and crates.io registries on 2026-12-02 and are pinned by
 `Cargo.lock` and `pnpm-lock.yaml`.

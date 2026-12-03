@@ -1,0 +1,35 @@
+WriteAssist - Windows preview build (unsigned)
+===============================================
+
+Everything runs on your computer. This is an early development build.
+
+You need
+--------
+1. Windows 10 or 11, 64-bit (WebView2 is included with Windows 11).
+2. Java 17 or newer:               https://adoptium.net/
+3. LanguageTool server (~250 MB):  https://languagetool.org/download/LanguageTool-stable.zip
+4. Google Chrome or Microsoft Edge (only for checking text on websites).
+
+Install
+-------
+1. Unzip this folder somewhere permanent, for example C:\Tools\WriteAssist.
+   If you move it later, run Setup-browser.cmd again.
+2. Unzip LanguageTool.
+3. Start writeassist-desktop.exe. Windows SmartScreen may warn because the build is
+   not signed: choose "More info", then "Run anyway" if you trust the download.
+4. In Settings, set "LanguageTool folder" to the folder that contains
+   languagetool-server.jar, then Save. The first start can take a minute.
+5. For websites: run Setup-browser.cmd. It registers the connection for your Windows
+   user only; no administrator rights are needed.
+6. Open chrome://extensions (or edge://extensions), turn on Developer mode, choose
+   "Load unpacked" and select the extension-chrome (or extension-edge) folder.
+7. On a website, click the WriteAssist toolbar button and choose "Enable on this site".
+
+Closing the window keeps WriteAssist in the system tray. Use the tray menu to exit.
+
+Uninstall
+---------
+Run Remove-browser.cmd, remove the extension in the browser, exit WriteAssist and
+delete this folder. Settings are in %APPDATA%\io.github.writeassist.desktop.
+
+Help: https://github.com/Mkvelan/WriteAssist
