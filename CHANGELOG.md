@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 preview 1 (2026-12-03)
+First published build: an unsigned Windows ZIP on GitHub Releases.
+
 ### Browser integration (Phase 3)
 - Chrome and Edge Manifest V3 extension: automatic checks in focused fields, underlines,
   suggestion cards and panel, accept, accept all, undo, dismiss, ignore rule, dictionary.

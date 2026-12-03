@@ -29,8 +29,8 @@ Chrome/Edge extension. Grammar and spelling are checked on your own computer. Ap
 | LanguageTool server (about 250 MB) | The grammar engine, not included | <https://languagetool.org/download/LanguageTool-stable.zip> |
 | Chrome or Edge | Only for checking text on websites | |
 
-> No release has been published yet. Until one appears on the Releases page, use
-> [Build from source](#build-from-source).
+**[Download WriteAssist 0.1.0 preview 1 (ZIP, about 5 MB)](https://github.com/Manojkumar-30/WriteAssist/releases/download/v0.1.0-preview.1/WriteAssist-0.1.0-windows-x64.zip)**
+· [SHA-256 and notes](https://github.com/Manojkumar-30/WriteAssist/releases/tag/v0.1.0-preview.1)
 
 ### Steps
 1. Download `WriteAssist-<version>-windows-x64.zip` from the
