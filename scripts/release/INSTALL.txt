@@ -32,4 +32,4 @@ Uninstall
 Run Remove-browser.cmd, remove the extension in the browser, exit WriteAssist and
 delete this folder. Settings are in %APPDATA%\io.github.writeassist.desktop.
 
-Help: https://github.com/Mkvelan/WriteAssist
+Help: https://github.com/Manojkumar-30/WriteAssist

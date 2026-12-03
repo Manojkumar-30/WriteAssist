@@ -33,7 +33,7 @@ Chrome/Edge extension. Grammar and spelling are checked on your own computer. Ap
 
 ### Steps
 1. Download `WriteAssist-<version>-windows-x64.zip` from the
-   [Releases page](https://github.com/Mkvelan/WriteAssist/releases) and unzip it to a
+   [Releases page](https://github.com/Manojkumar-30/WriteAssist/releases) and unzip it to a
    permanent folder.
 2. Unzip LanguageTool.
 3. Run `writeassist-desktop.exe`. The build is unsigned, so Windows SmartScreen may warn
@@ -60,7 +60,7 @@ delete the folder. Settings live in `%APPDATA%\io.github.writeassist.desktop`.
 
 ### Commands
 ```powershell
-git clone https://github.com/Mkvelan/WriteAssist.git
+git clone https://github.com/Manojkumar-30/WriteAssist.git
 ```
 ```powershell
 cd WriteAssist
