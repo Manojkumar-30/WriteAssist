@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-03",
+  "machine": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+    "threads": 8,
+    "memoryGb": 8,
+    "windows": "10.0.26300",
+    "note": "Debug builds of the desktop app and native host; e2e build of the extension."
+  },
+  "results": {
+    "statusRoundTripHostToDesktop": {
+      "samples": 30,
+      "medianMs": 5.6,
+      "p95Ms": 10.6,
+      "maxMs": 151.4
+    },
+    "analysisThroughHostDesktopAndLanguageTool": {
+      "samples": 30,
+      "medianMs": 92.4,
+      "p95Ms": 497.9,
+      "maxMs": 15830.9
+    },
+    "analysisLanguageToolAlone": {
+      "samples": 30,
+      "medianMs": 75.2,
+      "p95Ms": 141.6,
+      "maxMs": 191.5
+    },
+    "textSetToUnderlineVisibleIncluding500msDebounce": {
+      "samples": 15,
+      "medianMs": 847,
+      "p95Ms": 857.2,
+      "maxMs": 857.2
+    },
+    "acceptClickToTextReplaced": {
+      "samples": 15,
+      "medianMs": 33.1,
+      "p95Ms": 35.1,
+      "maxMs": 35.1
+    },
+    "pageMainThreadMsPer10s": {
+      "noFieldFocused": 0.1,
+      "fieldFocusedIdle": 1.2
+    },
+    "idleProcesses": [
+      {
+        "name": "java",
+        "workingSetMb": 113.6,
+        "privateMb": 516.3,
+        "cpuSecondsPer10s": 0.016
+      },
+      {
+        "name": "java",
+        "workingSetMb": 7.1,
+        "privateMb": 1.6,
+        "cpuSecondsPer10s": 0
+      },
+      {
+        "name": "writeassist-native-host",
+        "workingSetMb": 5.8,
+        "privateMb": 1.3,
+        "cpuSecondsPer10s": 0
+      }
+    ]
+  }
+}

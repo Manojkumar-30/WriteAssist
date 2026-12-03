@@ -36,9 +36,9 @@ impl<S> Drop for Link<S> {
     }
 }
 
-async fn pump<S: AsyncRead>(mut reader: ReadHalf<S>, sender: mpsc::Sender<ResponseEnvelope>)
+async fn pump<S>(mut reader: ReadHalf<S>, sender: mpsc::Sender<ResponseEnvelope>)
 where
-    S: Send,
+    S: AsyncRead + Send,
 {
     while let Ok(reply) = frame::read_json(&mut reader, MAX_RESPONSE_BYTES).await {
         if sender.send(reply).await.is_err() {

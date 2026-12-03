@@ -222,8 +222,11 @@ export function startController(send: Send, testing: boolean) {
     f.revision++;
     // Anything shown refers to the old text: remove it immediately.
     clear(f);
-    if (!f.applying) f.canUndo = false;
-    overlay.close();
+    // Our own replacement keeps the panel open, so the next fix and undo stay at hand.
+    if (!f.applying) {
+      f.canUndo = false;
+      overlay.close();
+    }
     set(f, "checking", "Checking…");
     schedule(f, f.debounceMs);
   }
@@ -357,8 +360,10 @@ export function startController(send: Send, testing: boolean) {
     "click",
     (e) => {
       const f = field;
-      if (!f?.adapter || !e.isTrusted || overlay.owns(e.composedPath()[0])) return;
-      if (!e.composedPath().includes(f.element)) return overlay.close();
+      const path = e.composedPath();
+      // Clicks on our own controls are handled by those controls.
+      if (!f?.adapter || !e.isTrusted || path.some((node) => overlay.owns(node))) return;
+      if (!path.includes(f.element)) return overlay.close();
       for (const s of f.suggestions) {
         const hit = f.adapter
           .rects(s.range)

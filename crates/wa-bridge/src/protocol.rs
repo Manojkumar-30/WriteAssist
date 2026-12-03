@@ -48,6 +48,8 @@ pub enum Page {
     Help,
 }
 
+// One message exists at a time and is consumed at once; boxing would only add noise.
+#[allow(clippy::large_enum_variant)]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(
     tag = "method",
@@ -128,6 +130,7 @@ pub struct StatusReply {
     pub blocked_domains: Vec<String>,
 }
 
+#[allow(clippy::large_enum_variant)]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", content = "data", rename_all = "camelCase")]
 pub enum Reply {
@@ -199,6 +202,7 @@ fn valid_id(id: &str) -> bool {
 }
 
 /// Parses and validates a request. On failure returns the response to send back.
+#[allow(clippy::result_large_err)]
 pub fn parse_request(bytes: &[u8]) -> Result<RequestEnvelope, ResponseEnvelope> {
     if bytes.len() > MAX_REQUEST_BYTES {
         return Err(ResponseEnvelope::error(

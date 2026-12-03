@@ -124,8 +124,10 @@ test("text input keeps the caret while a fix is applied", async () => {
   await suggestions(page);
   await accept(page, "recieved");
   await expect(input).toHaveValue("I received teh report.");
-  const caret = await input.evaluate((e: HTMLInputElement) => e.selectionStart);
-  expect(caret).toBe(TEXT.length);
+  // The caret is put back just after the text changes.
+  await expect
+    .poll(() => input.evaluate((e: HTMLInputElement) => e.selectionStart))
+    .toBe(TEXT.length);
 });
 
 test("contenteditable with emoji and multiple lines", async () => {
