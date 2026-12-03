@@ -1,0 +1,44 @@
+{
+  "name": "@writeassist/extension",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "prepare": "wxt prepare",
+    "dev": "wxt",
+    "dev:edge": "wxt -b edge",
+    "build": "wxt build",
+    "build:edge": "wxt build -b edge",
+    "build:dev": "wxt build --mode development",
+    "build:e2e": "wxt build --mode e2e",
+    "zip": "wxt zip",
+    "zip:edge": "wxt zip -b edge",
+    "typecheck": "tsc -p tsconfig.json",
+    "fixture": "vite build --config e2e/fixture/vite.config.ts",
+    "e2e": "pnpm build:e2e && pnpm fixture && playwright test",
+    "bench": "pnpm build:e2e && pnpm fixture && playwright test --config bench.config.ts"
+  },
+  "dependencies": {
+    "@writeassist/contracts": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "happy-dom": "^21.0.4",
+    "prosemirror-example-setup": "^1.2.0",
+    "prosemirror-model": "^1.25.0",
+    "prosemirror-schema-basic": "^1.2.0",
+    "prosemirror-state": "^1.4.0",
+    "prosemirror-view": "^1.41.0",
+    "vite": "^8.0.0",
+    "wxt": "^0.21.0"
+  }
+}

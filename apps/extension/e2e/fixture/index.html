@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WriteAssist compatibility fixture</title>
+    <style>
+      body {
+        font:
+          15px/1.5 "Segoe UI",
+          sans-serif;
+        margin: 24px;
+        max-width: 720px;
+      }
+      section {
+        margin: 18px 0;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+      }
+      input,
+      textarea,
+      .editable,
+      .ProseMirror {
+        width: 520px;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 8px;
+        border: 1px solid #999;
+        border-radius: 6px;
+      }
+      .editable,
+      .ProseMirror {
+        min-height: 48px;
+        background: #fff;
+        white-space: pre-wrap;
+      }
+      iframe {
+        width: 560px;
+        height: 120px;
+        border: 1px solid #ccc;
+      }
+      #scroller {
+        height: 110px;
+        overflow: auto;
+        border: 1px dashed #bbb;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Compatibility fixture</h1>
+
+    <section>
+      <label for="text">Text input</label>
+      <input id="text" type="text" />
+    </section>
+
+    <section>
+      <label for="area">Textarea (inside a form)</label>
+      <form id="form">
+        <textarea id="area" rows="4"></textarea>
+        <button id="send">Send</button>
+      </form>
+      <output id="submits">0</output> submissions
+    </section>
+
+    <section>
+      <label>Content editable</label>
+      <div
+        id="rich"
+        class="editable"
+        contenteditable="true"
+        role="textbox"
+        aria-label="Message"
+      ></div>
+    </section>
+
+    <section>
+      <label>React controlled input</label>
+      <div id="react"></div>
+    </section>
+
+    <section>
+      <label>Rich text editor (ProseMirror)</label>
+      <div id="prosemirror"></div>
+    </section>
+
+    <section>
+      <label>Shadow DOM</label>
+      <div id="shadow"></div>
+    </section>
+
+    <section>
+      <label>Same-origin iframe</label>
+      <iframe src="./frame.html" title="editor frame"></iframe>
+    </section>
+
+    <section>
+      <button id="add" type="button">Add a field</button>
+      <button id="navigate" type="button">Navigate (single-page)</button>
+      <div id="dynamic"></div>
+    </section>
+
+    <section>
+      <label for="password">Password</label>
+      <input id="password" type="password" />
+    </section>
+
+    <section>
+      <label for="card">Card number</label>
+      <input id="card" type="text" autocomplete="cc-number" />
+    </section>
+
+    <section>
+      <label for="otp">One-time code</label>
+      <input id="otp" type="text" autocomplete="one-time-code" />
+    </section>
+
+    <section>
+      <form>
+        <label for="note">Note on a sign-in form</label>
+        <textarea id="note"></textarea>
+        <input type="password" aria-label="Sign-in password" />
+      </form>
+    </section>
+
+    <section>
+      <label>Code editor</label>
+      <div class="cm-editor">
+        <div id="code" class="editable cm-content" contenteditable="true"></div>
+      </div>
+    </section>
+
+    <section>
+      <label for="readonly">Read-only</label>
+      <textarea id="readonly" readonly>I recieved teh report.</textarea>
+      <label for="disabled">Disabled</label>
+      <textarea id="disabled" disabled>I recieved teh report.</textarea>
+    </section>
+
+    <section id="scroller">
+      <div style="height: 40px"></div>
+      <textarea id="scrolled" rows="2" aria-label="Scrolled"></textarea>
+      <div style="height: 200px"></div>
+    </section>
+
+    <div style="height: 600px"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

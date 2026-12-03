@@ -1,0 +1,5 @@
+{
+  "note": "Public key that gives unpacked development builds a stable ID. The private key was discarded. Store releases get their own identity.",
+  "developmentKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq3sh929lE3tu0Y/ub5G7MJobChPlmUszzMJ+UPoAYR4FEa9hXeuos6Cq6uaVFPg5+RsaiWuF7X/LhCvcknhfdqSaVnyp7Y6nLoJVQ+uJ0QzA61L7fBJMw/dyLH6GI59j2r06x0EqfquhkFanEIzecnqT1mRk8orRZt3u1kPOxM7KpBPkug74XP/lMT66wal3xLFA+e37VVoTFbzRDqrd3VGqJNVNyfOOPc67gg84Z/YydE1ndLvhg6HwcX/eXSaLBGzY46JPc1Dm4C0W5OOOonFmO/RUr2fh/8bND54ichqsdYodMCMPcZaE6HnmeUFNmPHIH0pOvd3mEpoI0N0nkwIDAQAB",
+  "developmentId": "ajendahjmfhnonfeokmpilajillclbhc"
+}
