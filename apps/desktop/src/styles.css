@@ -1,36 +1,5 @@
 @import "tailwindcss";
-
-:root {
-  --bg: #f5f7f5;
-  --surface: #ffffff;
-  --text: #14201a;
-  --muted: #55645b;
-  --line: #dbe3dd;
-  --brand: #12704a;
-  --brand-text: #ffffff;
-  --brand-soft: #e3f2ea;
-  --red: #b42318;
-  --blue: #1d5fc4;
-  --purple: #7a35b8;
-  --amber: #9a5b00;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #0f1512;
-  --surface: #17201b;
-  --text: #e8efea;
-  --muted: #a3b2a9;
-  --line: #2b3830;
-  --brand: #4cc38a;
-  --brand-text: #06231a;
-  --brand-soft: #1c3329;
-  --red: #ff8a80;
-  --blue: #8ab4ff;
-  --purple: #d2a8ff;
-  --amber: #f0b45a;
-  color-scheme: dark;
-}
+@import "../../../packages/contracts/src/tokens.css";
 
 body {
   margin: 0;

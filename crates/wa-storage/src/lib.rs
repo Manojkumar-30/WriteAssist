@@ -7,7 +7,8 @@ use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
 use wa_privacy::Policy;
 
-const SCHEMA_VERSION: i64 = 1;
+const SCHEMA_VERSION: i64 = 2;
+const MAX_RULE_CHARS: usize = 128;
 const MAX_WORD_CHARS: usize = 64;
 
 #[derive(Debug, thiserror::Error)]
@@ -88,7 +89,8 @@ impl Store {
              CREATE TABLE IF NOT EXISTS dictionary (word TEXT PRIMARY KEY);
              CREATE TABLE IF NOT EXISTS blocklist (kind TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (kind, value));
              CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
-             PRAGMA user_version = 1;
+             CREATE TABLE IF NOT EXISTS ignored_rules (rule TEXT PRIMARY KEY);
+             PRAGMA user_version = 2;
              COMMIT;",
         )?;
         Ok(Self { db })
@@ -178,6 +180,31 @@ impl Store {
         Ok(())
     }
 
+    pub fn ignored_rules(&self) -> Result<Vec<String>> {
+        self.strings("SELECT rule FROM ignored_rules ORDER BY rule", [])
+    }
+
+    /// Rule identifiers are short ASCII codes, so this column cannot hold writing.
+    pub fn ignore_rule(&self, rule: &str) -> Result<()> {
+        let valid = !rule.is_empty()
+            && rule.len() <= MAX_RULE_CHARS
+            && rule
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"_-.[]".contains(&b));
+        if !valid {
+            return Err(StorageError::Invalid("invalid rule identifier"));
+        }
+        self.db
+            .execute("INSERT OR IGNORE INTO ignored_rules VALUES (?1)", [rule])?;
+        Ok(())
+    }
+
+    pub fn restore_rule(&self, rule: &str) -> Result<()> {
+        self.db
+            .execute("DELETE FROM ignored_rules WHERE rule = ?1", [rule])?;
+        Ok(())
+    }
+
     pub fn policy(&self) -> Result<Policy> {
         let sql = "SELECT value FROM blocklist WHERE kind = ?1 ORDER BY value";
         Ok(Policy {
@@ -218,6 +245,16 @@ mod tests {
         assert_eq!(store.settings().unwrap(), changed);
         changed.debounce_ms = 5;
         assert!(store.save_settings(&changed).is_err());
+    }
+
+    #[test]
+    fn ignored_rules_accept_identifiers_only() {
+        let store = Store::in_memory().unwrap();
+        store.ignore_rule("EN_A_VS_AN").unwrap();
+        assert!(store.ignore_rule("my private sentence").is_err());
+        assert_eq!(store.ignored_rules().unwrap(), ["EN_A_VS_AN"]);
+        store.restore_rule("EN_A_VS_AN").unwrap();
+        assert!(store.ignored_rules().unwrap().is_empty());
     }
 
     #[test]

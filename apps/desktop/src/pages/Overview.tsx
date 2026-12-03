@@ -53,8 +53,8 @@ export function Overview({
         ))}
       </dl>
       <p className="muted">
-        This development build checks text typed in the built-in editor only. It does not yet read
-        or change text in browsers or other applications.
+        This development build checks the built-in editor and, with the WriteAssist browser
+        extension, fields on websites you allow. It does not yet work in other desktop applications.
       </p>
     </div>
   );

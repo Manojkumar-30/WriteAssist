@@ -34,6 +34,11 @@ export function App() {
     const unlisten = [
       listen("paused-changed", () => void refresh()),
       listen("open-settings", () => setPage("Settings")),
+      listen<string>("navigate", (event) => {
+        const next = PAGES.find((p) => p === event.payload);
+        if (next) setPage(next);
+        void refresh();
+      }),
     ];
     return () => unlisten.forEach((u) => void u.then((stop) => stop()));
   }, [refresh]);

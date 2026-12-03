@@ -16,6 +16,7 @@ wa-privacy = { path = "crates/wa-privacy" }
 wa-core = { path = "crates/wa-core" }
 wa-grammar = { path = "crates/wa-grammar" }
 wa-storage = { path = "crates/wa-storage" }
+wa-bridge = { path = "crates/wa-bridge" }
 
 async-trait = "0.1.92"
 reqwest = { version = "0.13.5", default-features = false, features = ["form", "json"] }

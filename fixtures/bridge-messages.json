@@ -1,0 +1,19 @@
+[
+  { "name": "hello", "direction": "request", "valid": true, "message": { "v": 1, "id": "r1", "body": { "method": "hello", "params": { "versions": [1], "browser": "chrome", "extensionVersion": "0.1.0" } } } },
+  { "name": "status", "direction": "request", "valid": true, "message": { "v": 1, "id": "r2", "body": { "method": "status", "params": {} } } },
+  { "name": "analyse", "direction": "request", "valid": true, "message": { "v": 1, "id": "r3", "body": { "method": "analyse", "params": { "field": { "kind": "textarea", "isPassword": false }, "snapshot": { "protocolVersion": 1, "field": { "source": "browser", "appId": "chrome", "domain": "example.test", "fieldId": "d1:1" }, "revision": 1, "text": "I has a cat.", "language": "en-US" } } } } },
+  { "name": "cancel", "direction": "request", "valid": true, "message": { "v": 1, "id": "r4", "body": { "method": "cancel", "params": { "target": "r3" } } } },
+  { "name": "site block", "direction": "request", "valid": true, "message": { "v": 1, "id": "r5", "body": { "method": "setSiteBlocked", "params": { "domain": "example.test", "blocked": true } } } },
+  { "name": "ignore rule", "direction": "request", "valid": true, "message": { "v": 1, "id": "r6", "body": { "method": "ignoreRule", "params": { "ruleId": "EN_A_VS_AN" } } } },
+  { "name": "preferences partial", "direction": "request", "valid": true, "message": { "v": 1, "id": "r7", "body": { "method": "setPreferences", "params": { "debounceMs": 450 } } } },
+  { "name": "unknown method", "direction": "request", "valid": false, "message": { "v": 1, "id": "x1", "body": { "method": "exec", "params": { "command": "calc" } } } },
+  { "name": "extra parameter", "direction": "request", "valid": false, "message": { "v": 1, "id": "x2", "body": { "method": "addWord", "params": { "word": "a", "path": "c:/x" } } } },
+  { "name": "extra envelope key", "direction": "request", "valid": false, "message": { "v": 1, "id": "x3", "admin": true, "body": { "method": "status", "params": {} } } },
+  { "name": "wrong version", "direction": "request", "valid": false, "message": { "v": 2, "id": "x4", "body": { "method": "status", "params": {} } } },
+  { "name": "bad id", "direction": "request", "valid": false, "message": { "v": 1, "id": "../x", "body": { "method": "status", "params": {} } } },
+  { "name": "unknown page", "direction": "request", "valid": false, "message": { "v": 1, "id": "x5", "body": { "method": "showApp", "params": { "page": "http://evil.test" } } } },
+  { "name": "welcome", "direction": "response", "valid": true, "message": { "v": 1, "id": "r1", "outcome": { "ok": { "type": "welcome", "data": { "protocol": 1, "appVersion": "0.1.0" } } } } },
+  { "name": "status reply", "direction": "response", "valid": true, "message": { "v": 1, "id": "r2", "outcome": { "ok": { "type": "status", "data": { "appVersion": "0.1.0", "grammarReady": true, "paused": false, "detail": "ok", "preferences": { "language": "en-US", "debounceMs": 500 }, "blockedDomains": [] } } } } },
+  { "name": "done", "direction": "response", "valid": true, "message": { "v": 1, "id": "r5", "outcome": { "ok": { "type": "done", "data": {} } } } },
+  { "name": "error", "direction": "response", "valid": true, "message": { "v": 1, "id": "r3", "outcome": { "error": { "code": "desktopUnavailable", "message": "not running" } } } }
+]

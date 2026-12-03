@@ -73,13 +73,22 @@ const blockedApps = async () => (await api.policy()).blockedApps;
 const blockedDomains = async () => (await api.policy()).blockedDomains;
 
 export const Dictionary = () => (
-  <EditableList
-    title="Personal dictionary"
-    hint="Words that should never be flagged as spelling mistakes."
-    load={api.dictionary}
-    add={api.addWord}
-    remove={api.removeWord}
-  />
+  <div className="flex flex-col gap-4">
+    <EditableList
+      title="Personal dictionary"
+      hint="Words that should never be flagged as spelling mistakes."
+      load={api.dictionary}
+      add={api.addWord}
+      remove={api.removeWord}
+    />
+    <EditableList
+      title="Ignored rules"
+      hint="Grammar rules you chose to ignore. Remove one to see its suggestions again."
+      load={api.ignoredRules}
+      add={api.ignoreRule}
+      remove={api.restoreRule}
+    />
+  </div>
 );
 
 export const Privacy = () => (
@@ -101,7 +110,7 @@ export const Privacy = () => (
     />
     <EditableList
       title="Blocked websites"
-      hint="Includes subdomains. Enforced once the browser extension exists. Example: mybank.com"
+      hint="Includes subdomains. The browser extension never checks these. Example: mybank.com"
       load={blockedDomains}
       add={(v) => api.addBlock("domain", v)}
       remove={(v) => api.removeBlock("domain", v)}
