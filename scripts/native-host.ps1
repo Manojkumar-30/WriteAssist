@@ -141,6 +141,10 @@ switch ($Action) {
         $info.UseShellExecute = $false
         $info.RedirectStandardInput = $true
         $info.RedirectStandardOutput = $true
+        # With a UTF-8 console, .NET prefixes the host's input with a byte order mark, which
+        # corrupts the first message length.
+        $previous = [Console]::InputEncoding
+        try { [Console]::InputEncoding = New-Object Text.UTF8Encoding $false } catch { }
         $process = [Diagnostics.Process]::Start($info)
         try {
             $in = $process.StandardInput.BaseStream
@@ -153,6 +157,7 @@ switch ($Action) {
         finally {
             $process.StandardInput.Close()
             if (-not $process.WaitForExit(3000)) { $process.Kill() }
+            try { [Console]::InputEncoding = $previous } catch { }
         }
     }
 }
