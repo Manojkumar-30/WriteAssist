@@ -7,6 +7,7 @@
 - Editor adapters for inputs, textareas, contenteditable and ProseMirror; copy fallback.
 - Native messaging host, authenticated named pipe and versioned protocol.
 - Ignored rules, browser site blocking and registration scripts.
+- Browser end-to-end tests and measurements.
 
 ### Fixed
 - A grammar server started by WriteAssist no longer survives a crash of the app.

@@ -4,7 +4,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { cpus, release, totalmem } from "node:os";
 import { join } from "node:path";
-import { Environment, root, sleep } from "./harness";
+import { desktopExe, Environment, root, sleep } from "./harness";
 
 const env = new Environment();
 const results: Record<string, unknown> = {};

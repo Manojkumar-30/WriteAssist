@@ -13,7 +13,8 @@ Chrome/Edge extension. Grammar and spelling are checked on your own computer. Ap
 ## What it does
 - **Desktop app:** writing editor with highlights, suggestion cards, accept, dismiss, undo;
   personal dictionary; blocked sites; pause; system tray.
-- **Browser extension** (new, not yet verified in a real browser): checks the field you are typing in, underlines problems, and
+- **Browser extension** (new; verified on our test page in Edge and Chrome for Testing,
+  not yet on real websites): checks the field you are typing in, underlines problems, and
   applies fixes you accept. Works with the desktop app on the same computer.
 - **Private:** text goes only to a LanguageTool server on your machine. No account, no
   telemetry, no cloud. Password, one-time-code and payment fields are skipped.
